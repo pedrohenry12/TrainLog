@@ -1,5 +1,6 @@
 import express from "express";
 import cors from "cors";
+import healthRoutes from "./routes/health.route.js"
 
 const app = express();
 const PORT = 3000;
@@ -8,10 +9,9 @@ const PORT = 3000;
 app.use(cors());
 app.use(express.json());
 
-// Rota inicial
-app.get("/", (req, res) => {
-  res.send("TRAINLOG API está funcionando!");
-});
+// Rotas
+app.use("/api/health", healthRoutes)
+
 
 // Inicialização do servidor
 app.listen(PORT, () => {
